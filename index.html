@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crypto Basics + GRX Spot — старт у Web3 та AML-аналітиці</title>
+  <meta name="description" content="Навчальний курс для початківців: гаманець з нуля, безпека, централізація vs децентралізація. Доступ до GRX Spot — освітньої аналітичної лабораторії з ончейн-даними та read-only підключенням гаманця." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#101a33;
+      --muted:#9fb0d0;
+      --text:#eaf0ff;
+      --accent:#7aa7ff;
+      --accent2:#86f1c5;
+      --danger:#ff8a8a;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(122,167,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(134,241,197,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 120%, rgba(122,167,255,.10), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:1120px;margin:0 auto;padding:28px 18px 60px}
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+      padding:10px 0 18px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;text-decoration:none;
+      font-weight:800;letter-spacing:.2px;
+    }
+    .logo{
+      width:36px;height:36px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(122,167,255,.95), rgba(134,241,197,.85));
+      box-shadow: 0 10px 30px rgba(122,167,255,.25);
+    }
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .navlinks a{
+      text-decoration:none;
+      color:var(--muted);
+      padding:8px 10px;border-radius:12px;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{color:var(--text);border-color:var(--border);background:rgba(255,255,255,.03)}
+    .hero{
+      display:grid;grid-template-columns: 1.15fr .85fr;gap:18px;
+      align-items:stretch;
+      padding:14px 0 10px;
+    }
+    @media (max-width: 980px){ .hero{grid-template-columns:1fr} }
+    .card{
+      background: rgba(16,26,51,.72);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      backdrop-filter: blur(10px);
+    }
+    .kicker{
+      display:inline-flex;gap:8px;align-items:center;
+      font-size:13px;color:var(--muted);
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      padding:6px 10px;border-radius:999px;
+      margin-bottom:12px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:999px;background:var(--accent2);
+      box-shadow:0 0 0 6px rgba(134,241,197,.10);
+    }
+    h1{margin:0 0 10px;font-size:42px;line-height:1.1;letter-spacing:-.6px}
+    @media (max-width: 560px){ h1{font-size:34px} }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:16px;
+    }
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+    .badge{
+      font-size:12px;color:var(--text);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding:7px 10px;border-radius:999px;
+    }
+    .ctaRow{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px);background: rgba(255,255,255,.07);border-color: rgba(255,255,255,.16)}
+    .btn.primary{
+      border-color: rgba(122,167,255,.35);
+      background: linear-gradient(135deg, rgba(122,167,255,.24), rgba(134,241,197,.14));
+    }
+    .btn.primary:hover{border-color: rgba(134,241,197,.35)}
+    .mini{
+      font-size:13px;color:var(--muted);margin-top:10px
+    }
+    .stats{
+      display:grid;gap:12px
+    }
+    .stat{
+      padding:14px;border-radius:16px;
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+    }
+    .stat strong{display:block;font-size:18px}
+    .stat span{color:var(--muted);font-size:13px}
+    .grid{
+      display:grid;grid-template-columns: repeat(12, 1fr);gap:14px;margin-top:18px
+    }
+    .col6{grid-column: span 6}
+    .col7{grid-column: span 7}
+    .col5{grid-column: span 5}
+    .col4{grid-column: span 4}
+    .col8{grid-column: span 8}
+    .col12{grid-column: span 12}
+    @media (max-width: 980px){
+      .col6,.col7,.col5,.col4,.col8{grid-column: span 12}
+    }
+    h2{margin:0 0 10px;font-size:24px;letter-spacing:-.2px}
+    h3{margin:0 0 8px;font-size:18px}
+    p{margin:0 0 12px;color:var(--muted)}
+    ul{margin:10px 0 0 18px;color:var(--muted)}
+    li{margin:6px 0}
+    .hr{height:1px;background:var(--border);margin:16px 0}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);font-size:13px
+    }
+    .pill b{color:var(--text)}
+    .notice{
+      border:1px solid rgba(255,138,138,.35);
+      background: rgba(255,138,138,.08);
+      border-radius:16px;
+      padding:14px;
+      color: #ffd1d1;
+    }
+    .notice strong{color:#ffe8e8}
+    .faq details{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:12px 14px;
+      margin:10px 0;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:800;
+      color:var(--text);
+      list-style:none;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .footer{
+      margin-top:22px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      padding-top:18px;
+      border-top:1px solid var(--border);
+    }
+    .anchor{position:relative;top:-74px;visibility:hidden}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="#">
+        <!--<span class="logo" aria-hidden="true"></span>-->
+        <span>Crypto Basics + GRX Spot</span>
+      </a>
+      <nav class="navlinks" aria-label="Навігація">
+        <a href="#about">Про курс</a>
+        <a href="#spot">GRX Spot</a>
+        <a href="#program">Програма</a>
+        <a href="#faq">FAQ</a>
+        <a href="#cta">Запис</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> Part 1 для абсолютних початківців • з гаманця до впевненого користувача</div>
+        <h1>Зайди у Web3 без хаосу: гаманець, безпека, централізація vs децентралізація + доступ до GRX Spot</h1>
+        <p class="sub">
+          Практичний курс для юристів, економістів, соціальних працівників та всіх новачків.
+          Ви навчитеся робити перші кроки безпечно, розуміти, <b>де реально працює децентралізація</b>, а де — ні,
+          та отримаєте доступ до <b>GRX Spot</b> — освітньої аналітичної лабораторії з ончейн-даними.
+        </p>
+
+        <div class="badges">
+          <span class="badge">Без програмування</span>
+          <span class="badge">Покроково: створення гаманця</span>
+          <span class="badge">Мислення ризику (підготовка до AML)</span>
+          <span class="badge">Read-only підключення гаманця в GRX Spot</span>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#cta">Записатися на курс</a>
+          <a class="btn" href="#program">Подивитися програму</a>
+        </div>
+
+        <p class="mini">
+          Після цього курсу ви готові до Part 2: <b>Crypto AML & Risk Analysis using GRX Model</b> (професійний рівень).
+        </p>
+      </div>
+
+      <aside class="card stats" aria-label="Ключові переваги">
+        <div class="stat">
+          <strong>1) Старт з нуля</strong>
+          <span>від встановлення гаманця до перших транзакцій без помилок</span>
+        </div>
+        <div class="stat">
+          <strong>2) Реалістичне розуміння Web3</strong>
+          <span>де централізація неминуча та як це впливає на ризики</span>
+        </div>
+        <div class="stat">
+          <strong>3) GRX Spot (Lab)</strong>
+          <span>освітня аналітика, патерни, ризик-індикатори, read-only інтеграція</span>
+        </div>
+        <div class="stat">
+          <strong>4) Кар’єрна логіка</strong>
+          <span>місток від “користувача” до “AML/Compliance аналітика”</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <span id="about" class="anchor" aria-hidden="true"></span>
+    <section class="grid">
+      <div class="card col7">
+        <h2>Про курс</h2>
+        <p>
+          Цей курс — перша частина навчальної лінійки: <b>Part 1 (Basic)</b> → <b>GRX Spot (Lab)</b> → <b>Part 2 (AML & GRX)</b>.
+          Ми знімаємо головні страхи новачків: “де зберігати”, “як не втратити доступ”, “де мене можуть обманути”.
+        </p>
+        <div class="hr"></div>
+        <h3>Кому підійде</h3>
+        <ul>
+          <li>Юристам, економістам, соціальним працівникам, аудиторам, фінмоніторингу</li>
+          <li>Новачкам, які хочуть зрозуміти криптоіндустрію без технічного болю</li>
+          <li>Тим, хто планує перекваліфікацію у Web3 / compliance / risk-аналітику</li>
+        </ul>
+      </div>
+
+      <div class="card col5">
+        <h2>Що ви отримаєте</h2>
+        <div class="pill"><b>Навичка №1</b> — створити та захистити гаманець</div>
+        <div style="height:10px"></div>
+        <div class="pill"><b>Навичка №2</b> — робити транзакції та уникати типових помилок</div>
+        <div style="height:10px"></div>
+        <div class="pill"><b>Навичка №3</b> — відрізняти централізацію від децентралізації по етапах</div>
+        <div style="height:10px"></div>
+        <div class="pill"><b>Бонус</b> — доступ до GRX Spot (освітня аналітика)</div>
+        <div class="hr"></div>
+        <p style="margin:0;color:var(--muted)">
+          Фокус: <b>безпека</b>, <b>розуміння</b>, <b>ризики</b>. Жодної “сліпої віри” у Web3.
+        </p>
+      </div>
+    </section>
+
+    <!-- SPOT -->
+    <span id="spot" class="anchor" aria-hidden="true"></span>
+    <section class="grid">
+      <div class="card col8">
+        <h2>GRX Spot — Educational Analytics & Risk Observation Lab</h2>
+        <p>
+          GRX Spot — це <b>навчальна аналітична платформа</b>, яка дає доступ до агрегованих ончейн-даних та
+          дозволяє підключати ваш гаманець у режимі <b>read-only</b> (лише перегляд) для навчального аналізу.
+        </p>
+
+        <div class="hr"></div>
+
+        <h3>Що саме ви робите у GRX Spot</h3>
+        <ul>
+          <li>Підключаєте гаманець у режимі <b>read-only</b> (без доступу до коштів)</li>
+          <li>Спостерігаєте поведінкові патерни адрес/кластерів та зміни активності</li>
+          <li>Вчитеся інтерпретувати ризик-індикатори, а не “вгадувати”</li>
+          <li>Розумієте, як формується аналітика, що стане основою для Part 2 (AML & GRX)</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <h3>Що GRX Spot НЕ є</h3>
+        <ul>
+          <li>Не є біржею, брокером або DeFi-агрегатором</li>
+          <li>Не є “сигнальним сервісом” і не дає інвест-порад</li>
+          <li>Не гарантує прибутку і не обіцяє результатів</li>
+        </ul>
+      </div>
+
+      <div class="card col4">
+        <h2>Безпека та правила доступу</h2>
+        <p>
+          Усі підключення — <b>read-only</b>. Жодних приватних ключів, seed-фраз або підписів транзакцій.
+        </p>
+        <div class="hr"></div>
+        <div class="notice">
+          <strong>Важливо:</strong> GRX Spot має освітній характер. Інформація не є інвестиційною рекомендацією,
+          фінансовою порадою або закликом до дій. Будь-які рішення поза навчанням — відповідальність користувача.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <span id="program" class="anchor" aria-hidden="true"></span>
+    <section class="grid">
+      <div class="card col12">
+        <h2>Програма курсу (Part 1)</h2>
+        <p>
+          19 уроків для старту з нуля + інтегрований модуль про GRX Spot.
+          Нижче — структура (приклад для лендінгу; фінальна назва уроків може уточнюватись).
+        </p>
+        <div class="hr"></div>
+
+        <div class="grid" style="margin-top:0">
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 1 — База без технічної мови</h3>
+            <ul>
+              <li>Що таке криптоактиви та блокчейн на практиці</li>
+              <li>Централізація vs децентралізація: як відрізняти</li>
+              <li>Де “Web3” реально працює, а де — маркетинг</li>
+            </ul>
+          </div>
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 2 — Гаманець з нуля</h3>
+            <ul>
+              <li>Custodial vs non-custodial: що обирати новачку</li>
+              <li>Створення гаманця: seed-фраза, зберігання, безпека</li>
+              <li>Адреси, ключі, підпис: що означає “володіти”</li>
+            </ul>
+          </div>
+
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 3 — Транзакції та помилки</h3>
+            <ul>
+              <li>Як виглядає транзакція у блокчейні</li>
+              <li>Комісії, мережі, підтвердження: що може піти не так</li>
+              <li>Типові пастки: фейкові токени, фішинг, “підміна мережі”</li>
+            </ul>
+          </div>
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 4 — Біржі, DeFi, NFT без ілюзій</h3>
+            <ul>
+              <li>Централізовані біржі: зручно ≠ безпечно</li>
+              <li>DeFi: свобода = відповідальність</li>
+              <li>NFT та DeFi як зони підвищених ризиків</li>
+            </ul>
+          </div>
+
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 5 — Мислення ризику (місток до AML)</h3>
+            <ul>
+              <li>Що таке ризик у крипті: не лише “злочини”</li>
+              <li>Поведінкові патерни: чому одна транзакція нічого не доводить</li>
+              <li>Як читають блокчейн аналітики та compliance</li>
+            </ul>
+          </div>
+          <div class="card col6" style="box-shadow:none">
+            <h3>Модуль 6 — GRX Spot (Lab)</h3>
+            <ul>
+              <li>Що таке GRX Spot і чим він не є</li>
+              <li>Read-only підключення гаманця та правила безпеки</li>
+              <li>Як інтерпретувати аналітичні сигнали та ризик-індикатори</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2 teaser -->
+    <section class="grid">
+      <div class="card col12">
+        <h2>Наступний крок: Part 2 (професійний рівень)</h2>
+        <p>
+          Після Part 1 ви можете перейти до Part 2: <b>Crypto AML & Risk Analysis using GRX Model</b> —
+          курс для підготовлених користувачів, що хочуть розібратися в AML-логіці, кластеризації та ризик-скорингу
+          як у професійній сфері (compliance, risk, analytics).
+        </p>
+        <div class="ctaRow">
+          <a class="btn" href="#cta">Отримати план Part 2</a>
+          <a class="btn" href="#faq">Питання / відповіді</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <span id="faq" class="anchor" aria-hidden="true"></span>
+    <section class="grid faq">
+      <div class="card col12">
+        <h2>FAQ</h2>
+
+        <details>
+          <summary>Чи потрібні технічні знання або програмування?</summary>
+          <p>Ні. Курс побудований для новачків і нетехнічних спеціалістів. Ми пояснюємо “людською мовою” та через приклади.</p>
+        </details>
+
+        <details>
+          <summary>Що означає read-only підключення гаманця?</summary>
+          <p>
+            Це режим перегляду: ви надаєте доступ лише до публічних даних адреси. Seed-фрази/приватні ключі не передаються,
+            підпис транзакцій не потрібен.
+          </p>
+        </details>
+
+        <details>
+          <summary>Чи гарантує GRX Spot прибуток або “сигнали”?</summary>
+          <p>
+            Ні. GRX Spot — освітня аналітика. Інформація не є інвестиційною рекомендацією і не гарантує результатів.
+          </p>
+        </details>
+
+        <details>
+          <summary>Чим цей курс відрізняється від “курсів про крипту” на YouTube?</summary>
+          <p>
+            У нас фокус на безпеці, логіці централізації/децентралізації та мисленні ризику.
+            Плюс — GRX Spot як навчальна лабораторія з реальними даними.
+          </p>
+        </details>
+
+        <details>
+          <summary>Для кого Part 2 і коли переходити?</summary>
+          <p>
+            Part 2 — для тих, хто хоче глибше в compliance/AML/risk-аналітику та розуміє базові речі з Part 1:
+            гаманці, транзакції, мережі, централізація/децентралізація.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <span id="cta" class="anchor" aria-hidden="true"></span>
+    <section class="grid">
+      <div class="card col12">
+        <h2>Запис на курс</h2>
+        <p>
+          Залиште контакт (або вставте тут кнопку Udemy/платіжної сторінки). Нижче — заготовка для кнопок.
+        </p>
+        <div class="ctaRow">
+          <a class="btn primary" href="#" onclick="alert('Підставте сюди посилання на Udemy/платформу оплати.'); return false;">Перейти до запису</a>
+          <a class="btn" href="#" onclick="alert('Підставте сюди форму збору заявок або Telegram/Email.'); return false;">Отримати консультацію</a>
+        </div>
+
+        <div class="hr"></div>
+
+        <div class="notice" style="border-color:rgba(122,167,255,.35);background:rgba(122,167,255,.08);color:#dbe7ff">
+          <strong>Disclaimer:</strong>
+          GRX Spot є освітньо-аналітичною платформою. Уся інформація має навчальний характер і не є інвестиційною рекомендацією,
+          фінансовою порадою або закликом до дій. Підключення гаманців здійснюється лише в режимі read-only без доступу до коштів користувачів.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="y"></span> Crypto Basics + GRX Spot • Освітній продукт. Усі торгові марки належать їх власникам.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
